@@ -7,6 +7,7 @@ Leia este arquivo antes de mudar o código. Ele resume o que o app é, como func
 - **Produto:** web app que converte imagens em gráficos de ponto cruz. Uso principal: personagens infantis com o nome de uma criança.
 - **Público:** quem borda, no celular. O texto da interface é em português do Brasil, simples e sem termos técnicos.
 - **Tecnologia:** HTML, CSS e JavaScript puros. Sem framework, sem build, sem dependências e sem servidor de aplicação.
+- **Site:** <https://grafico-ponto-cruz.pages.dev>, no Cloudflare Pages. Cada push na `main` publica a pasta `public`, sem build. Teste antes de enviar.
 - **Dependência externa:** só o Google Fonts. Sem internet, o app funciona, mas os nomes saem na letra cursiva padrão do aparelho.
 
 ## O que foi pedido pelo dono

@@ -8,6 +8,8 @@
 
 Abra um PNG, escolha o tamanho, escreva o nome da criança e baixe o gráfico com a lista de linhas DMC.
 
+### [Abrir o app](https://grafico-ponto-cruz.pages.dev)
+
 </div>
 
 <table>
@@ -69,13 +71,15 @@ Depois abra `http://192.168.0.10:8792` no celular, na mesma rede.
 
 ## Colocar no ar
 
-É um site estático: basta publicar a pasta `public`. No **Cloudflare Pages**:
+O site está no **Cloudflare Pages**, em <https://grafico-ponto-cruz.pages.dev>. Cada push na branch `main` publica uma nova versão.
 
-1. Crie um projeto a partir deste repositório.
+Para publicar em outra conta:
+
+1. Crie um projeto no Cloudflare Pages a partir deste repositório.
 2. Deixe o comando de build vazio.
 3. Em diretório de saída, coloque `public`.
 
-Cada push na branch `main` atualiza o site.
+É um site estático, então qualquer hospedagem que sirva a pasta `public` funciona.
 
 ## Estrutura
 
