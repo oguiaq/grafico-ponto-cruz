@@ -8,7 +8,7 @@
 
 Abra um PNG, escolha o tamanho, escreva o nome da criança e baixe o gráfico com a lista de linhas DMC.
 
-### [Abrir o app](https://grafico-ponto-cruz.pages.dev)
+### [Abrir o app](https://graficopontocruz.oguiaq.com)
 
 </div>
 
@@ -35,7 +35,7 @@ Abra um PNG, escolha o tamanho, escreva o nome da criança e baixe o gráfico co
 | **Retoques** | Pintar e apagar pontos, desfazer e refazer. |
 | **Exportar** | PNG com gráfico, numeração, setas do centro e legenda. |
 
-As imagens são processadas no próprio aparelho e não são enviadas para nenhum servidor.
+As imagens são processadas no próprio aparelho e não são enviadas para nenhum servidor. A única conexão externa do app é com o Google Fonts, para carregar as letras.
 
 ## Como usar
 
@@ -71,7 +71,7 @@ Depois abra `http://192.168.0.10:8792` no celular, na mesma rede.
 
 ## Colocar no ar
 
-O site está no **Cloudflare Pages**, em <https://grafico-ponto-cruz.pages.dev>. Cada push na branch `main` publica uma nova versão.
+O site está no **Cloudflare Pages**, em <https://graficopontocruz.oguiaq.com>. Cada push na branch `main` publica uma nova versão.
 
 Para publicar em outra conta:
 
@@ -105,6 +105,6 @@ Para entender o código ou continuar com outra IA, comece pelo [CONTEXT.md](CONT
 
 ## Créditos
 
-- Cores DMC: [sharlagelfand/dmc](https://github.com/sharlagelfand/dmc) (MIT), com dados de [adrianj/CrossStitchCreator](https://github.com/adrianj/CrossStitchCreator). Veja [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+- Cores DMC: [sharlagelfand/dmc](https://github.com/sharlagelfand/dmc) (MIT), com dados de [adrianj/CrossStitchCreator](https://github.com/adrianj/CrossStitchCreator), que não informa licença. Veja [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 - Letras: [Google Fonts](https://fonts.google.com).
 - DMC é marca do seu titular. Este projeto não tem ligação com a empresa.
