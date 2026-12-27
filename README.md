@@ -108,3 +108,7 @@ Para entender o código ou continuar com outra IA, comece pelo [CONTEXT.md](CONT
 - Cores DMC: [sharlagelfand/dmc](https://github.com/sharlagelfand/dmc) (MIT), com dados de [adrianj/CrossStitchCreator](https://github.com/adrianj/CrossStitchCreator), que não informa licença. Veja [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 - Letras: [Google Fonts](https://fonts.google.com).
 - DMC é marca do seu titular. Este projeto não tem ligação com a empresa.
+
+## Licença
+
+O código está sob a licença [MIT](LICENSE): pode usar, modificar e distribuir, mantendo o aviso de autoria. Os itens de terceiros seguem os termos indicados em Créditos.
