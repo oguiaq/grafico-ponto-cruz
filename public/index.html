@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Gráfico de ponto cruz</title>
+<meta name="description" content="Transforme qualquer imagem em gráfico de ponto cruz: escolha o tamanho, remova o fundo, escreva nomes e baixe com a lista de linhas DMC.">
+<meta name="theme-color" content="#b71f33">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Pacifico&family=Dancing+Script:wght@700&family=Lobster&family=Great+Vibes&family=Satisfy&family=Cookie&family=Grand+Hotel&family=Leckerli+One&family=Courgette&family=Sacramento&family=Kaushan+Script&family=Fredoka:wght@600&family=Baloo+2:wght@700&family=Chewy&family=Bubblegum+Sans&family=Sniglet:wght@800&family=Patrick+Hand&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><h1><span class="big">Gráfico de </span>ponto cruz</h1>
+<label>Abrir imagem<input class="sr" type="file" id="file" accept="image/*"></label>
+<button id="save">Baixar</button></header>
+
+<div id="stage"><canvas id="chart" tabindex="0" role="img" aria-label="Gráfico de ponto cruz"></canvas>
+<div class="float" id="views"><button data-v="color">Colorido</button><button data-v="sym">Símbolos</button><button data-v="real">Bordado</button></div>
+<div id="strip" hidden></div>
+<div class="float" id="tools">
+<button data-t="move" aria-label="Mover" title="Mover"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button>
+<button data-t="paint" aria-label="Pintar pontos" title="Pintar pontos"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg></button>
+<button data-t="erase" aria-label="Apagar pontos" title="Apagar pontos"><svg class="i" viewBox="0 0 24 24"><path d="M9 20l-5-5L14 5l6 6-9 9zM9 10l6 6M9 20h11"/></svg></button>
+<button id="undo" aria-label="Desfazer" title="Desfazer"><svg class="i" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 010 10h-3"/></svg></button>
+<button id="redo" aria-label="Refazer" title="Refazer"><svg class="i" viewBox="0 0 24 24"><path d="M16 5l4 4-4 4M20 9H10a5 5 0 000 10h3"/></svg></button>
+<button id="zout" aria-label="Diminuir zoom" title="Diminuir zoom"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="zin" aria-label="Aumentar zoom" title="Aumentar zoom"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button id="fitb" aria-label="Ver o gráfico inteiro" title="Ver o gráfico inteiro"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+<div id="msg" role="status" hidden></div></div>
+
+<div id="panel"><nav role="tablist"><button role="tab" data-p="size">Tamanho</button><button role="tab" data-p="img">Imagem</button><button role="tab" data-p="qua">Quadro</button><button role="tab" data-p="txt">Texto</button><button role="tab" data-p="cor">Cores</button><button role="tab" data-p="lin">Linhas</button></nav>
+<div id="body">
+<section id="p-size">
+<div id="pix" hidden><span id="pixt"></span><div class="chips" id="pixb"></div></div>
+<div class="two"><div><label class="lab" for="W">Largura (pontos)</label><div class="step"><button data-d="W,-1" aria-label="Menos largura">−</button><input id="W" type="number" inputmode="numeric" min="10" max="300"><button data-d="W,1" aria-label="Mais largura">+</button></div></div>
+<div><label class="lab" for="H">Altura (pontos)</label><div class="step"><button data-d="H,-1" aria-label="Menos altura">−</button><input id="H" type="number" inputmode="numeric" min="10" max="300"><button data-d="H,1" aria-label="Mais altura">+</button></div></div></div>
+<div class="chips" id="pre"><button data-n="40">Pequeno</button><button data-n="80">Médio</button><button data-n="120">Grande</button><button data-n="180">Enorme</button></div>
+<label class="chk"><input type="checkbox" id="lock"><span>Manter a proporção da imagem<small>A altura acompanha a largura, sem deformar nem sobrar espaço</small></span></label>
+<div id="fits"><span class="lab">Como encaixar a imagem</span><div class="chips" id="fit"><button data-f="in">Inteira</button><button data-f="cover">Preencher</button><button data-f="stretch">Esticar</button></div></div>
+
+<div class="two"><div><label class="lab" for="aida">Tecido</label><select id="aida"><option value="11">Aida 11</option><option value="14">Aida 14</option><option value="16">Aida 16</option><option value="18">Aida 18</option></select></div><div><span class="lab">Bordado pronto</span><p id="final"></p><p><small id="whole"></small></p></div></div>
+</section>
+<section id="p-img" hidden>
+<button class="main" id="edopen">Remover fundo</button>
+<p>Arraste os cantos para escolher a parte da imagem que vai para o gráfico.</p>
+<canvas id="crop" aria-label="Recorte da imagem"></canvas>
+<button class="act" id="auto">Ajustar o recorte ao personagem</button>
+</section>
+<section id="p-qua" hidden>
+<p>Arraste as bolinhas vermelhas do gráfico para aumentar o espaço em branco, ou ajuste aqui, em pontos.</p>
+<div class="frame"><div><label class="lab" for="pad-t">Em cima</label><div class="step"><button data-d="p.t,-1" aria-label="Menos espaço: em cima">−</button><input id="pad-t" type="number" inputmode="numeric" min="0" max="290"><button data-d="p.t,1" aria-label="Mais espaço: em cima">+</button></div></div><div><label class="lab" for="pad-l">Esquerda</label><div class="step"><button data-d="p.l,-1" aria-label="Menos espaço: esquerda">−</button><input id="pad-l" type="number" inputmode="numeric" min="0" max="290"><button data-d="p.l,1" aria-label="Mais espaço: esquerda">+</button></div></div><div><label class="lab" for="pad-r">Direita</label><div class="step"><button data-d="p.r,-1" aria-label="Menos espaço: direita">−</button><input id="pad-r" type="number" inputmode="numeric" min="0" max="290"><button data-d="p.r,1" aria-label="Mais espaço: direita">+</button></div></div><div><label class="lab" for="pad-b">Embaixo</label><div class="step"><button data-d="p.b,-1" aria-label="Menos espaço: embaixo">−</button><input id="pad-b" type="number" inputmode="numeric" min="0" max="290"><button data-d="p.b,1" aria-label="Mais espaço: embaixo">+</button></div></div></div>
+<div class="chips" id="quick"><button data-q="all">+5 em volta</button><button data-q="fit">Ajustar ao texto</button><button data-q="zero">Tirar o espaço</button></div>
+<p><small id="qtot"></small></p>
+</section>
+<section id="p-txt" hidden>
+<div class="chips" id="tl"></div>
+<div id="tnone"><button class="main" id="tnew" style="width:100%">Escrever um nome</button></div>
+<div id="ted" style="display:grid;gap:14px">
+<div><label class="lab" for="tx">O que escrever</label><input class="txt" id="tx" type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false"></div>
+<div class="chips" id="cutb" hidden><button data-a="grow">O texto passou da borda. Aumentar o quadro</button></div>
+<div><span class="lab">Letra: <span class="cur" id="tfn"></span></span><div id="tf"></div></div>
+<div><label class="lab" for="ts">Tamanho: <output id="tsO" class="cur"></output></label><input type="range" id="ts" min="5" max="120"></div>
+<div><span class="lab">Cor da letra: <span class="cur" id="tcn"></span></span><div class="pal" id="tc"></div></div>
+<div><label class="lab" for="to">Contorno: <output id="toO" class="cur"></output></label><input type="range" id="to" min="0" max="8"></div>
+<div id="tocw"><span class="lab">Cor do contorno: <span class="cur" id="tocn"></span></span><div class="pal" id="toc"></div></div>
+<div><label class="lab" for="tw">Engrossar a letra: <output id="twO" class="cur"></output></label><input type="range" id="tw" min="0" max="8"></div>
+<div><label class="lab" for="tg">Espaço entre as letras: <output id="tgO" class="cur"></output></label><input type="range" id="tg" min="-3" max="12"></div>
+<div class="chips" id="tact"><button data-a="center">Centralizar</button><button data-a="dup">Duplicar</button><button data-a="del">Excluir</button></div>
+</div></section>
+<section id="p-cor" hidden>
+<div><label class="lab" for="colors">Máximo de cores: <output id="colorsO"></output></label><input type="range" id="colors" min="2" max="40"></div>
+<div><span class="lab">Tipo de imagem</span><div class="chips" id="mode"><button data-m="art">Desenho</button><button data-m="photo">Foto</button></div></div>
+<label class="chk"><input type="checkbox" id="outline"><span>Reforçar contornos<small>Mantém as linhas escuras finas do desenho</small></span></label>
+<label class="chk"><input type="checkbox" id="clean"><span>Tirar pontos soltos<small>Junta pontos isolados à cor vizinha parecida</small></span></label>
+<div><span class="lab">Cor do tecido</span><div class="chips sw" id="fab"></div></div>
+</section>
+<section id="p-lin" hidden><p><b id="tot"></b><small>Toque em uma cor para destacá-la no gráfico. Números DMC aproximados pela cor da tela; meadas calculadas com 2 fios.</small></p><div id="list"></div></section>
+</div></div>
+<dialog id="ed" aria-labelledby="edh2"><div id="edtop"><button id="edno">Cancelar</button><h2 id="edh2">Remover fundo</h2><button id="edok">Concluir</button></div>
+<div id="edw"><canvas id="edc" aria-label="Imagem para remover o fundo"></canvas><button id="edu"><svg class="i" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 010 10h-3"/></svg>Desfazer</button></div>
+<div id="edp"><div id="edt">
+<button data-t="auto"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 16v5M16.500 18.500h5"/></svg>Auto</button>
+<button data-t="wand"><svg class="i" viewBox="0 0 24 24"><path d="M9 12V5a2 2 0 014 0v6l5 1.500a2 2 0 011.500 2.300L18.500 21H11l-5-6a1.700 1.700 0 012.500-2.300z"/></svg>Tocar</button>
+<button data-t="lasso"><svg class="i" viewBox="0 0 24 24"><path d="M12 4c5 0 8 2.500 8 6s-3 6-8 6-8-2.500-8-6 3-6 8-6zM8 15.500c-2 1-2 4 .5 5"/></svg>Contornar</button>
+<button data-t="del"><svg class="i" viewBox="0 0 24 24"><path d="M9 20l-5-5L14 5l6 6-9 9zM9 10l6 6M9 20h11"/></svg>Apagar</button>
+<button data-t="add"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg>Restaurar</button></div>
+<p id="edh" role="status"></p>
+<div id="edo"><label class="r" id="edsl"><span id="edsn"></span><input type="range" id="eds"></label>
+<label class="chk" id="edal"><input type="checkbox" id="edall"><span></span></label></div></div></dialog>
+<dialog id="dlg"><p>Segure o dedo na imagem para salvar no celular.</p><img id="out" alt="Gráfico pronto"><button class="act" id="close">Fechar</button></dialog>
+
+<script src="app.js"></script></body></html>
